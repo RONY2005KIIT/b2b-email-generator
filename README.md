@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI B2B Email Generator
 
-## Getting Started
+A premium, modern web application that automatically researches target companies and generates hyper-personalized B2B cold outreach emails. Built with Next.js, Framer Motion, and AI API integrations.
 
-First, run the development server:
+## ✨ Features
 
+- **Deep Web Research**: When using Google Gemini, the app uses live web search grounding to look up recent news, funding, and challenges about the target company.
+- **"Bring Your Own Key" (BYOK)**: Secure, client-side API key input. Your key is never stored on a server.
+- **Any Chatbot API Supported**: 
+  - Works out-of-the-box with **Google Gemini**.
+  - Fully compatible with **OpenAI-compatible endpoints** (OpenAI, Groq, OpenRouter, Together AI, or local models like LM Studio/Ollama).
+- **Beautiful UI**: Dark-mode glassmorphism design, smooth animations, and a seamless user experience.
+- **Copy to Clipboard**: One-click copy for the generated email and subject line.
+
+---
+
+## 🚀 Getting Started Locally
+
+### Prerequisites
+Make sure you have [Node.js](https://nodejs.org/) installed on your computer.
+
+### 1. Install Dependencies
+Open your terminal in this project folder and run:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Start the Development Server
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 3. Open the App
+Open your browser and navigate to: [http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🔑 How to Use Live APIs
 
-To learn more about Next.js, take a look at the following resources:
+This app allows you to use almost any AI provider. Here is how to configure the app for the most popular free and paid APIs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 1. Using Google Gemini (Recommended - Best Research)
+*Google Gemini is recommended because it utilizes live Google Search to research the company before writing the email.*
+- **AI Provider**: `Google Gemini`
+- **API Key**: Get a free key from [Google AI Studio](https://aistudio.google.com/app/apikey)
+- *(No Base URL or Model Name needed)*
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Using Groq (Lightning Fast & Free)
+*Groq provides access to open-source models (like Llama 3) at incredibly fast speeds.*
+- **AI Provider**: `OpenAI Compatible`
+- **API Key**: Get a free key from [Groq Console](https://console.groq.com/keys)
+- **Base URL**: `https://api.groq.com/openai/v1`
+- **Model Name**: `llama-3.1-8b-instant` (or `mixtral-8x7b-32768`)
 
-## Deploy on Vercel
+### 3. Using OpenAI (ChatGPT)
+- **AI Provider**: `OpenAI Compatible`
+- **API Key**: Your OpenAI `sk-...` key
+- **Base URL**: `https://api.openai.com/v1`
+- **Model Name**: `gpt-4o-mini` or `gpt-4o`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 4. Using OpenRouter (Access to Hundreds of Models)
+- **AI Provider**: `OpenAI Compatible`
+- **API Key**: Your OpenRouter key
+- **Base URL**: `https://openrouter.ai/api/v1`
+- **Model Name**: e.g., `google/gemini-2.5-flash` or `qwen/qwen-2.5-72b-instruct`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 5. Running Completely Free & Offline (Local AI)
+You can run this app entirely offline using **LM Studio** or **Ollama**:
+- Start your local server (e.g., LM Studio on port 1234).
+- **AI Provider**: `OpenAI Compatible`
+- **API Key**: `local` *(can be any text)*
+- **Base URL**: `http://localhost:1234/v1` (or `http://localhost:11434/v1` for Ollama)
+- **Model Name**: *(Leave blank or use your downloaded model's name)*
+
+---
+
+## 🛠️ Tech Stack
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
+- **Styling**: Vanilla CSS with modern CSS Variables (Dark Mode / Glassmorphism)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **AI Integration**: `@google/genai` (Gemini) & `openai` SDK (for everything else)
+
+## 📦 Deployment
+This app is fully prepared for production deployment.
+1. Push this code to a GitHub repository.
+2. Sign in to [Vercel](https://vercel.com) or [Netlify](https://netlify.com).
+3. Import your repository. The platform will automatically detect Next.js and build your app!
